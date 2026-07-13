@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORDIC | Ресторан северной кухни</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-circle circle-3"></div>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-text">NORDIC</span>
+                <span class="logo-dot">.</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Главная</a></li>
+                <li><a href="#about" class="nav-link">О нас</a></li>
+                <li><a href="#menu" class="nav-link">Меню</a></li>
+                <li><a href="#chefs" class="nav-link">Шеф-повара</a></li>
+                <li><a href="#reservation" class="nav-link">Бронь</a></li>
+                <li><a href="#contact" class="nav-link">Контакты</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="favorite-counter" onclick="openFavoritesModal()">
+                    <i class="fas fa-heart"></i>
+                    <span id="favoriteCount">0</span>
+                </div>
+                <button class="btn btn-outline" onclick="openReservationModal()">Забронировать</button>
+                <div class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-menu-overlay" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <button class="close-menu" onclick="toggleMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+            <ul class="mobile-nav">
+                <li><a href="#home" onclick="toggleMobileMenu()">Главная</a></li>
+                <li><a href="#about" onclick="toggleMobileMenu()">О нас</a></li>
+                <li><a href="#menu" onclick="toggleMobileMenu()">Меню</a></li>
+                <li><a href="#chefs" onclick="toggleMobileMenu()">Шеф-повара</a></li>
+                <li><a href="#reservation" onclick="toggleMobileMenu()">Бронь</a></li>
+                <li><a href="#contact" onclick="toggleMobileMenu()">Контакты</a></li>
+            </ul>
+            <button class="btn btn-primary mobile-reserve-btn" onclick="openReservationModal(); toggleMobileMenu()">
+                Забронировать стол
+            </button>
+        </div>
+    </div>
+    <section id="home" class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-title-line">Изысканная кухня</span>
+                    <span class="hero-title-line accent">Северных морей</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Современная интерпретация традиционных блюд скандинавской кухни. 
+                    Свежайшие морепродукты, дикие травы и минимализм в каждой детали.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="openReservationModal()">
+                        <i class="fas fa-calendar-alt"></i> Забронировать стол
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('menu')">
+                        <i class="fas fa-utensils"></i> Посмотреть меню
+                    </button>
+                </div>
+                <div class="hero-info">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-clock"></i></div>
+                        <div class="info-text">
+                            <h4>18:00 - 23:00</h4>
+                            <p>Ежедневно</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="info-text">
+                            <h4>Москва, Пресненская наб.</h4>
+                            <p>Вид на Москву-реку</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-offer">
+                    <p>🔥 Спецпредложение дня: <strong>Устрицы с икрой</strong> за 990₽!</p>
+                    <div class="countdown" id="dailyOfferTimer"></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-frame">
+                    <img src="img/heto.jpg" alt="Интерьер ресторана NORDIC" class="restaurant-img">
+                    <div class="image-badge">
+                        <span class="badge-rating">4.9</span>
+                        <span class="badge-text">Рейтинг</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Философия NORDIC</h2>
+                <p class="section-subtitle">Минимализм, сезонность и уважение к продукту</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card"><div class="about-icon"><i class="fas fa-leaf"></i></div><h3>Сезонные продукты</h3><p>Меню меняется каждый сезон.</p></div>
+                <div class="about-card"><div class="about-icon"><i class="fas fa-fish"></i></div><h3>Свежие морепродукты</h3><p>Ежедневные поставки с севера.</p></div>
+                <div class="about-card"><div class="about-icon"><i class="fas fa-heart"></i></div><h3>Здоровый подход</h3><p>Минимум обработки.</p></div>
+                <div class="about-card"><div class="about-icon"><i class="fas fa-recycle"></i></div><h3>Экологичность</h3><p>Забота о природе.</p></div>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Современная скандинавская кухня</h3>
+                    <p>NORDIC — это не просто ресторан, это философия. Мы переосмысливаем традиционные блюда северных народов через призму современной гастрономии.</p>
+                    <button class="btn btn-outline" onclick="openVirtualTour()">Виртуальный тур 360°</button>
+                </div>
+                <div class="about-image">
+                    <img src="img/about.jpg" alt="Блюдо ресторана NORDIC">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Отзывы наших гостей</h2>
+                <p class="section-subtitle">Более 500 довольных посетителей</p>
+            </div>
+            <div class="testimonials-carousel">
+                <button class="carousel-arrow prev" onclick="slideTestimonials(-1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="testimonials-wrapper" id="testimonialsWrapper">
+                    <div class="testimonial-card active">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Avatar" class="testimonial-avatar">
+                        <p class="testimonial-text">«Лучший ресторан в Москве! Обслуживание на высоте, а тартар из лосося просто божественный.»</p>
+                        <h4>Анна С.</h4>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Avatar" class="testimonial-avatar">
+                        <p class="testimonial-text">«Очень атмосферное место. Вид на реку и невероятная оленина с брусникой. Вернёмся обязательно.»</p>
+                        <h4>Дмитрий К.</h4>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Avatar" class="testimonial-avatar">
+                        <p class="testimonial-text">«Шеф-повар Андерс творит чудеса. Десерт с морошкой — это любовь с первой ложки.»</p>
+                        <h4>Екатерина М.</h4>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+                </div>
+                <button class="carousel-arrow next" onclick="slideTestimonials(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+    <section id="menu" class="section menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Наше меню</h2>
+                <p class="section-subtitle">Отборные блюда северной кухни</p>
+                <div class="menu-filters">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="starters">Закуски</button>
+                    <button class="filter-btn" data-filter="main">Основные</button>
+                    <button class="filter-btn" data-filter="desserts">Десерты</button>
+                    <button class="filter-btn" data-filter="drinks">Напитки</button>
+                    <button class="filter-btn" data-filter="wine">Вина</button>
+                </div>
+            </div>
+            <div class="menu-grid" id="menuGrid"></div>
+            <div class="menu-cta">
+                <p>Полное меню доступно в PDF формате</p>
+                <button class="btn btn-secondary" onclick="downloadMenu()">
+                    <i class="fas fa-download"></i> Скачать меню
+                </button>
+            </div>
+        </div>
+    </section>
+    <section id="chefs" class="section chefs-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Наши шеф-повара</h2>
+                <p class="section-subtitle">Творцы вкусов NORDIC</p>
+            </div>
+            <div class="chefs-grid">
+                <div class="chef-card">
+                    <div class="chef-image">
+                        <img src="img/per1.jpg" alt="Андерс Йоханссон">
+                        <div class="chef-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="chef-info">
+                        <h3>Андерс Йоханссон</h3>
+                        <p class="chef-title">Главный шеф-повар</p>
+                        <p class="chef-desc">Опыт 15 лет, работал в лучших ресторанах Москвы</p>
+                    </div>
+                </div>
+                <div class="chef-card">
+                    <div class="chef-image">
+                        <img src="img/per2.jpg" alt="Мария Соколова">
+                        <div class="chef-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="chef-info">
+                        <h3>Мария Соколова</h3>
+                        <p class="chef-title">Кондитер</p>
+                        <p class="chef-desc">Специалист по северным ягодам и десертам</p>
+                    </div>
+                </div>
+                <div class="chef-card">
+                    <div class="chef-image">
+                        <img src="img/per3.jpg" alt="Иван Петров">
+                        <div class="chef-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="chef-info">
+                        <h3>Иван Петров</h3>
+                        <p class="chef-title">Су-шеф</p>
+                        <p class="chef-desc">Эксперт по рыбе и морепродуктам</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="reservation" class="section reservation-section">
+        <div class="container">
+            <div class="reservation-container">
+                <div class="reservation-info">
+                    <h2>Забронируйте стол онлайн</h2>
+                    <p>Выберите дату, время и количество гостей. Мы подтвердим бронь в течение 15 минут.</p>
+                    <div class="reservation-features">
+                        <div class="feature"><i class="fas fa-check-circle"></i> Мгновенное подтверждение</div>
+                        <div class="feature"><i class="fas fa-check-circle"></i> Бесплатная отмена за 24 часа</div>
+                        <div class="feature"><i class="fas fa-check-circle"></i> Лучшие столики у окна</div>
+                    </div>
+                </div>
+                <div class="reservation-form">
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="bookingDate">Дата</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingTime">Время</label>
+                            <select id="bookingTime" required>
+                                <option value="">Выберите время</option>
+                                <option value="18:00">18:00</option>
+                                <option value="19:00">19:00</option>
+                                <option value="20:00">20:00</option>
+                                <option value="21:00">21:00</option>
+                                <option value="22:00">22:00</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Количество гостей</label>
+                            <select id="guests" required>
+                                <option value="">Выберите количество</option>
+                                <option value="1">1 гость</option>
+                                <option value="2">2 гостя</option>
+                                <option value="3">3 гостя</option>
+                                <option value="4">4 гостя</option>
+                                <option value="5">5 гостей</option>
+                                <option value="6">6+ гостей</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Найти свободный стол</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Контакты</h2>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-text"><h4>Адрес</h4><p>Москва, Пресненская набережная, 12</p><p class="contact-note">Вход со стороны Москвы-реки</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-text"><h4>Телефон</h4><p>+7 (495) 123-45-67</p><p class="contact-note">Ежедневно с 10:00 до 23:00</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-text"><h4>Email</h4><p>hello@nordic.restaurant</p><p class="contact-note">Для сотрудничества: partners@nordic.restaurant</p></div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.432915462725!2d37.53579631593088!3d55.762310980556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a4ddc6a7d4b%3A0x7d5c2b5b5b5b5b5b!2z0J_RgNC10YHQvdC10L3RgdC60LDRjyDQvdCw0YbQuNC-0L3QsNC70YzQvdC-0LPQviDQvdCw0YHRgtGA0L7QtdC90LjQtQ!5e0!3m2!1sru!2sru!4v1617200000000" width="100%" height="500" style="border:0; border-radius: var(--radius-lg);" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">NORDIC</span><span class="logo-dot">.</span>
+                    <p>Современная северная кухня</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Ресторан</h4>
+                        <a href="#about">О нас</a>
+                        <a href="#chefs">Команда</a>
+                        <a href="#contact">Карьера</a>
+                        <a href="javascript:void(0)" onclick="showGallery()">Галерея</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Гостям</h4>
+                        <a href="#menu">Меню</a>
+                        <a href="#reservation">Бронь</a>
+                        <a href="javascript:void(0)" onclick="openGiftModal()">Подарочные карты</a>
+                        <a href="javascript:void(0)" onclick="openFaqModal()">Часто задаваемые вопросы</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Правовая информация</h4>
+                        <a href="javascript:void(0)" onclick="openPrivacyModal()">Политика конфиденциальности</a>
+                        <a href="javascript:void(0)" onclick="openTermsModal()">Условия использования</a>
+                        <a href="javascript:void(0)" onclick="openCookiesModal()">Политика cookies</a>
+                    </div>
+                </div>
+            </div>
+            <div class="newsletter">
+                <h4>Подпишитесь на новости и спецпредложения</h4>
+                <form id="newsletterForm">
+                    <input type="email" placeholder="Ваш email" required>
+                    <button type="submit" class="btn btn-primary">Подписаться</button>
+                </form>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NORDIC Restaurant. Все права защищены.</p>
+                <p>Сайт разработан для дипломной работы</p>
+            </div>
+        </div>
+    </footer>
+    <div class="modal-overlay" id="reservationModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeReservationModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header"><h2>Бронирование столика</h2><p>Заполните форму для подтверждения</p></div>
+            <form id="reservationForm">
+                <div class="form-row">
+                    <div class="form-group"><label for="name">Имя *</label><input type="text" id="name" required></div>
+                    <div class="form-group"><label for="phone">Телефон *</label><input type="tel" id="phone" required></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="modalDate">Дата *</label><input type="date" id="modalDate" required></div>
+                    <div class="form-group"><label for="modalTime">Время *</label>
+                        <select id="modalTime" required>
+                            <option value="">Выберите время</option>
+                            <option value="18:00">18:00</option>
+                            <option value="19:00">19:00</option>
+                            <option value="20:00">20:00</option>
+                            <option value="21:00">21:00</option>
+                            <option value="22:00">22:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="modalGuests">Гости *</label>
+                        <select id="modalGuests" required>
+                            <option value="">Количество гостей</option>
+                            <option value="1">1 гость</option>
+                            <option value="2">2 гостя</option>
+                            <option value="3">3 гостя</option>
+                            <option value="4">4 гостя</option>
+                            <option value="5">5 гостей</option>
+                            <option value="6">6+ гостей</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label for="occasion">Повод (необязательно)</label>
+                        <select id="occasion">
+                            <option value="">Выберите повод</option>
+                            <option value="birthday">День рождения</option>
+                            <option value="anniversary">Годовщина</option>
+                            <option value="business">Бизнес-ланч</option>
+                            <option value="romantic">Романтический ужин</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="specialRequests">Особые пожелания</label>
+                    <textarea id="specialRequests" rows="3" placeholder="Аллергии, предпочтения по столику и т.д."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check-circle"></i> Подтвердить бронирование</button>
+                    <button type="button" class="btn btn-outline" onclick="closeReservationModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal-overlay" id="galleryModal">
+        <div class="modal-content gallery-modal">
+            <button class="modal-close" onclick="closeGalleryModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header"><h2>Галерея ресторана</h2><p>Интерьер и блюда NORDIC</p></div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://picsum.photos/300/200?random=1" alt=""></div>
+                <div class="gallery-item"><img src="https://picsum.photos/300/200?random=2" alt=""></div>
+                <div class="gallery-item"><img src="https://picsum.photos/300/200?random=3" alt=""></div>
+                <div class="gallery-item"><img src="https://picsum.photos/300/200?random=4" alt=""></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="favoritesModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeFavoritesModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header"><h2>Избранные блюда</h2></div>
+            <div id="favoritesList" class="favorites-list"></div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="virtualTourModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <button class="modal-close" onclick="closeVirtualTourModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header"><h2>Виртуальный тур 360°</h2></div>
+            <div class="video-wrapper">
+                <iframe width="100%" height="400" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="faqModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeFaqModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header"><h2>Часто задаваемые вопросы</h2></div>
+            <div class="faq-accordion">
+                <div class="faq-item"><button class="faq-question">Как забронировать стол?</button><div class="faq-answer">Можно через форму на сайте или по телефону.</div></div>
+                <div class="faq-item"><button class="faq-question">Есть ли дресс-код?</button><div class="faq-answer">Рекомендуем стиль casual, но не обязательно.</div></div>
+                <div class="faq-item"><button class="faq-question">Работаете ли вы на вынос?</button><div class="faq-answer">Да, некоторые блюда доступны на вынос.</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="infoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeInfoModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header" id="infoModalHeader"><h2>Информация</h2></div>
+            <div id="infoModalContent" class="info-content"></div>
+        </div>
+    </div>
+    <div class="toast" id="notificationToast">
+        <div class="toast-content"><i class="fas fa-check-circle toast-icon"></i><div class="toast-message">Успешно!</div></div>
+        <button class="toast-close" onclick="hideToast()"><i class="fas fa-times"></i></button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
